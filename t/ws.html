@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>ws test</title><pre id=o></pre><script>
+const o=document.getElementById('o');const T=(u,p)=>{const t=performance.now();let w;const s=x=>o.textContent+=u+' '+x+' '+Math.round(performance.now()-t)+'ms\n';try{w=p?new WebSocket(u,p):new WebSocket(u)}catch(e){return s('throw '+e.message)}w.onopen=()=>{s('OPEN');w.close()};w.onclose=e=>s('close '+e.code);};
+T('wss://broker.emqx.io:8084/mqtt','mqtt');T('wss://broker.hivemq.com:8884/mqtt','mqtt');T('wss://test.mosquitto.org:8081/mqtt','mqtt');T('wss://relay.damus.io');T('wss://nos.lol');T('wss://relay.primal.net');T('wss://ws.postman-echo.com/raw');T('wss://rinoa-game-save-default-rtdb.firebaseio.com/.ws?v=5');
+fetch('https://api.github.com/zen').then(r=>o.textContent+='fetch443 '+r.status+'\n',e=>o.textContent+='fetch443 fail\n');fetch('https://broker.emqx.io:8084/',{mode:'no-cors'}).then(r=>o.textContent+='fetch8084 ok\n',e=>o.textContent+='fetch8084 fail '+e.message+'\n');
+</script>
